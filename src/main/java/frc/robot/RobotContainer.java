@@ -28,7 +28,9 @@ import edu.wpi.first.wpilibj2.command.SwerveControllerCommand;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
 import frc.robot.Constants.AutoConstants;
 import frc.robot.Constants.DriveConstants;
+import frc.robot.Commands.ShooterCommand;
 import frc.robot.Commands.SwerveCommand;
+import frc.robot.Subsystems.ShooterSubsystem;
 import frc.robot.Subsystems.SwerveSubsystem;
 
 public class RobotContainer {
@@ -50,6 +52,19 @@ public class RobotContainer {
       buttonSup
     ));
     
+    ShooterSubsystem shooter = new ShooterSubsystem();
+    Supplier<Boolean> isShooting = () -> this.buttonController.getCircleButton();
+    Supplier<Double> shooterAngleDegrees = () -> 4.0; //Define this with a limelight function later
+    Supplier<Double> shooterSPD = () -> Constants.ShooterConstants.kShooterRotorSpeedRPS;
+
+    shooter.setDefaultCommand(new ShooterCommand(
+      shooter, 
+      shooterSPD,
+      shooterAngleDegrees,
+      isShooting
+    ));
+
+
   }
 
   private void configureBindings() {

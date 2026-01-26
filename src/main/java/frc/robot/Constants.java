@@ -8,9 +8,9 @@ import edu.wpi.first.math.util.Units;
 public final class Constants {
 
     public static final class ModuleConstants {
-        public static final double kWheelDiameterMeters = Units.inchesToMeters(4);
-        public static final double kDriveMotorGearRatio = 1 / 6.12;
-        public static final double kTurningMotorGearRatio = 1 / 21.42;
+        public static final double kWheelDiameterMeters = Units.inchesToMeters(3.5);
+        public static final double kDriveMotorGearRatio = 1 / 4.76;
+        public static final double kTurningMotorGearRatio = 1 / 25.9;
         public static final double kDriveEncoderRot2Meter = kDriveMotorGearRatio * Math.PI * kWheelDiameterMeters;
         public static final double kTurningEncoderRot2Rad = kTurningMotorGearRatio * 2 * Math.PI;
         public static final double kDriveEncoderRPM2MeterPerSec = kDriveEncoderRot2Meter / 60;
@@ -19,8 +19,8 @@ public final class Constants {
     }
 
     public static final class DriveConstants {
-
-        public static final double kTrackWidth = 0.525;
+        // We don't know those yet
+        public static final double kTrackWidth = 0.525; 
         // Distance between right and left wheels
         public static final double kWheelBase = 0.575;
         // Distance between front and back wheels
@@ -66,12 +66,12 @@ public final class Constants {
         // Caso essas constantes estejam mal calibradas, zere-as, coloque as rodas da swerve no zero, veja o numero que deu na smart dashboard
         // Apos isso, coloque aa swerve full pra frente (preferencialmente desreferenciada) e coloque a diferenca dos valores ai
 
-        public static final double kFrontLeftDriveAbsoluteEncoderOffsetRad = 0.1;
-        public static final double kBackLeftDriveAbsoluteEncoderOffsetRad = 0.05;
-        public static final double kFrontRightDriveAbsoluteEncoderOffsetRad = -0.2;
-        public static final double kBackRightDriveAbsoluteEncoderOffsetRad = 0;
+        public static final double kFrontLeftDriveAbsoluteEncoderOffsetRad = 0.0;
+        public static final double kBackLeftDriveAbsoluteEncoderOffsetRad = 0.0;
+        public static final double kFrontRightDriveAbsoluteEncoderOffsetRad = 0.0;
+        public static final double kBackRightDriveAbsoluteEncoderOffsetRad = 0.0;
 
-        public static final double kPhysicalMaxSpeedMetersPerSecond = 4 ;
+        public static final double kPhysicalMaxSpeedMetersPerSecond = 5.6388;
         public static final double kPhysicalMaxAngularSpeedRadiansPerSecond = 2 * 2 * Math.PI;
 
         public static final double kTeleDriveMaxSpeedMetersPerSecond = kPhysicalMaxSpeedMetersPerSecond;
@@ -106,5 +106,8 @@ public final class Constants {
         public static final int kDriverFieldOrientedButtonIdx = 1;
 
         public static final double kDeadband = 0.05;
+    }
+    public static final class ShooterConstants {
+        public static final double kShooterRotorSpeedRPS = 5.0;
     }
 }
